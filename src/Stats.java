@@ -16,12 +16,14 @@ public final class Stats {
     if (values.isEmpty()) {
       throw new IllegalArgumentException("median of empty list");
     }
-    int n = values.size();
+    List<Double> sortedValues = new java.util.ArrayList<>(values);
+    java.util.Collections.sort(sortedValues);
+    int n = sortedValues.size();
     int mid = n / 2;
     if (n % 2 == 1) {
-      return values.get(mid);
+      return sortedValues.get(mid);
     }
-    return (values.get(mid - 1) + values.get(mid)) / 2;
+    return (sortedValues.get(mid - 1) + sortedValues.get(mid)) / 2;
   }
 
   public static double variance(List<Double> values) {
