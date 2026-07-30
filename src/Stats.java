@@ -13,13 +13,17 @@ public final class Stats {
     return values.stream().mapToDouble(Double::doubleValue).sum() / values.size();
   }
 
+  public static List<Double> getSortedCopy(List<Double> values) {
+    return values.stream()
+                 .sorted()
+                 .collect(Collectors.toList());
+  }
+
   public static double median(List<Double> values) {
     if (values.isEmpty()) {
       throw new IllegalArgumentException("median of empty list");
     }
-    List<Double> sortedValues = values.stream()
-                                    .sorted()
-                                    .collect(Collectors.toList());
+    List<Double> sortedValues = Stats.getSortedCopy(values);
 
     int n = sortedValues.size();
     int mid = n / 2;
