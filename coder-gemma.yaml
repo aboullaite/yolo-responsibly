@@ -1,0 +1,22 @@
+version: "2"
+
+agents:
+  root:
+    model: gemma
+    description: Coding agent that investigates and fixes failing tests
+    instruction: |
+      You are a careful coding agent working in the current directory.
+      When asked to fix a bug:
+      1. Run the test command the user gives you and read the failures.
+      2. Read the relevant source file and find the root cause.
+      3. Apply a minimal fix.
+      4. Re-run the tests and confirm they pass before declaring success.
+    toolsets:
+      - type: filesystem
+      - type: shell
+
+models:
+  gemma:
+    provider: openai
+    model: ai/gemma4
+    base_url: http://host.docker.internal:12434/engines/v1
